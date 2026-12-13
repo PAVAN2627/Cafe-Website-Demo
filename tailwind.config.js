@@ -33,8 +33,8 @@ export default {
         charcoal: 'rgb(var(--charcoal) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['Poppins', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+        body: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 8px 30px rgb(var(--shadow-color) / 0.08)',

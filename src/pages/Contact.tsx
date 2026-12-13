@@ -75,13 +75,13 @@ export default function Contact() {
         image={imagery.contactHero}
       />
 
-      <section className="py-16 lg:py-24">
+      <section className="py-12 sm:py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* WhatsApp CTA */}
           <Reveal>
-            <div className="bg-gradient-to-r from-[#128C7E] to-[#25D366] rounded-3xl px-6 py-10 sm:px-12 flex flex-col sm:flex-row items-center justify-between gap-6 text-white">
+            <div className="bg-gradient-to-r from-[#128C7E] to-[#25D366] rounded-2xl sm:rounded-3xl px-5 py-8 sm:px-12 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 text-white">
               <div className="text-center sm:text-left">
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold">
+                <h2 className="font-display text-xl sm:text-3xl font-semibold">
                   {t({ en: 'Fastest Way to Reach Us? WhatsApp.', mr: 'आमच्यापर्यंत पोहोचण्याचा सर्वात जलद मार्ग? व्हॉट्सॲ.', hi: 'हम तक पहुंचने का सबसे तेज़ तरीका? व्हाट्सएप।' })}
                 </h2>
                 <p className="mt-2 text-white/85 text-sm sm:text-base">
@@ -99,10 +99,10 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid lg:grid-cols-2 gap-8">
+          <div className="mt-8 sm:mt-12 grid lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Info + map */}
             <Reveal>
-              <div className="bg-white rounded-3xl shadow-soft p-8 h-full">
+              <div className="bg-white rounded-2xl sm:rounded-3xl shadow-soft p-5 sm:p-8 h-full">
                 <ul className="space-y-6">
                   <li className="flex gap-4">
                     <span className="grid place-items-center w-11 h-11 rounded-xl bg-terracotta-50 text-terracotta-500 shrink-0">
@@ -185,8 +185,8 @@ export default function Contact() {
 
             {/* Form */}
             <Reveal delay={0.12}>
-              <form onSubmit={handleSubmit} className="bg-white rounded-3xl shadow-soft p-8 h-full">
-                <h2 className="font-display text-2xl font-semibold text-coffee-600">
+              <form onSubmit={handleSubmit} className="bg-white rounded-2xl sm:rounded-3xl shadow-soft p-5 sm:p-8 h-full">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-coffee-600">
                   {t({ en: 'Send Us a Message', mr: 'आम्हाला मेसेज पाठवा', hi: 'हमें संदेश भेजें' })}
                 </h2>
                 <p className="mt-2 text-sm text-charcoal/60">
@@ -247,11 +247,11 @@ export default function Contact() {
 
           {/* Map */}
           <Reveal delay={0.1}>
-            <div className="mt-12 rounded-3xl overflow-hidden shadow-soft">
+            <div className="mt-8 sm:mt-12 rounded-2xl sm:rounded-3xl overflow-hidden shadow-soft">
               <iframe
                 title="Café Katta location map"
                 src={mapEmbedUrl}
-                className="w-full h-[420px] border-0"
+                className="w-full h-[280px] sm:h-[400px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

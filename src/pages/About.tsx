@@ -48,23 +48,23 @@ export default function About() {
       />
 
       {/* Story */}
-      <section className="py-20 lg:py-28">
+      <section className="py-12 sm:py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
             <Reveal>
               <SectionHeading
                 align="left"
                 eyebrow={t({ en: 'How It Began', mr: 'सुरुवात कशी झाली', hi: 'शुरुआत कैसे हुई' })}
                 title={t({ en: 'Born Over a Cup of Cutting Chai', mr: 'कटिंग चहाच्या कपवर जन्मले', hi: 'कटिंग चाय के कप पर जन्म' })}
               />
-              <p className="mt-6 text-charcoal/70 leading-relaxed">{t(copy.aboutStory)}</p>
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base text-charcoal/70 leading-relaxed">{t(copy.aboutStory)}</p>
             </Reveal>
-            <Reveal delay={0.15}>
+            <Reveal delay={0.12}>
               <img
                 src={imagery.aboutPreview}
                 alt="Coffee being prepared at Café Katta"
                 loading="lazy"
-                className="rounded-3xl shadow-lift aspect-[4/3] object-cover w-full"
+                className="rounded-2xl sm:rounded-3xl shadow-lift aspect-[16/10] sm:aspect-[4/3] object-cover w-full"
               />
             </Reveal>
           </div>
@@ -72,7 +72,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-20 lg:py-28 bg-beige/40">
+      <section className="py-12 sm:py-16 lg:py-24 bg-beige/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -80,11 +80,11 @@ export default function About() {
               title={t({ en: 'The Values We Brew Every Day', mr: 'आम्ही दररोज तयार करणारी मूल्ये', hi: 'हर दिन जो मूल्य हम बनाते हैं' })}
             />
           </Reveal>
-          <div className="mt-14 space-y-16">
+          <div className="mt-10 sm:mt-14 space-y-10 sm:space-y-14">
             {values.map((v, i) => (
               <Reveal key={v.title.en}>
                 <div
-                  className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                  className={`grid lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 items-center ${
                     i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
                   }`}
                 >
@@ -93,17 +93,17 @@ export default function About() {
                       src={v.image}
                       alt={v.title.en}
                       loading="lazy"
-                      className="rounded-3xl shadow-soft aspect-[4/3] object-cover w-full"
+                      className="rounded-2xl sm:rounded-3xl shadow-soft aspect-[16/10] sm:aspect-[4/3] object-cover w-full"
                     />
-                    <span className="absolute -top-5 -left-2 sm:-left-5 grid place-items-center w-14 h-14 rounded-2xl bg-terracotta-500 text-white shadow-lift">
-                      <v.icon className="w-7 h-7" strokeWidth={1.6} />
+                    <span className="absolute -top-3 left-3 sm:-top-4 sm:-left-4 grid place-items-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-terracotta-500 text-white shadow-lift">
+                      <v.icon className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.6} />
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-coffee-600">
+                    <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-coffee-600">
                       {t(v.title)}
                     </h3>
-                    <p className="mt-4 text-charcoal/70 leading-relaxed">{t(v.body)}</p>
+                    <p className="mt-3 text-sm sm:text-base text-charcoal/70 leading-relaxed">{t(v.body)}</p>
                   </div>
                 </div>
               </Reveal>
@@ -113,7 +113,7 @@ export default function About() {
       </section>
 
       {/* Founders */}
-      <section className="py-20 lg:py-28">
+      <section className="py-12 sm:py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <Reveal>

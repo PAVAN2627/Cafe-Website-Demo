@@ -7,7 +7,7 @@ export function Loader() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDone(true), 1100);
+    const timer = setTimeout(() => setDone(true), 650);
     return () => clearTimeout(timer);
   }, []);
 
@@ -15,8 +15,8 @@ export function Loader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] grid place-items-center bg-coffee-700"
         >
           <div className="text-center">

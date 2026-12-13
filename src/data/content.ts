@@ -451,7 +451,7 @@ export const testimonials: Testimonial[] = [
 /* ---------- Imagery used on the Home / About pages ---------- */
 
 export const imagery = {
-  hero: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2400&q=85',
+  hero: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=75',
   aboutPreview: 'https://images.pexels.com/photos/4349811/pexels-photo-4349811.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   aboutStory: 'https://images.pexels.com/photos/6612669/pexels-photo-6612669.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   aboutFounders: 'https://images.pexels.com/photos/5709521/pexels-photo-5709521.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',

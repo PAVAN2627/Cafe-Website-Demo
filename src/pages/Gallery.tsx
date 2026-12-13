@@ -55,26 +55,33 @@ export default function Gallery() {
         image={imagery.ambience1}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <Reveal>
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 pb-1 sm:pb-0">
             {categories.map((c) => (
               <button
                 key={c.id}
                 onClick={() => setCat(c.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`relative shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                   cat === c.id
-                    ? 'bg-coffee-600 text-cream'
+                    ? 'text-cream'
                     : 'bg-beige/60 text-charcoal/75 hover:bg-beige'
                 }`}
               >
+                {cat === c.id && (
+                  <motion.span
+                    layoutId="activeGalleryTab"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-coffee-600 -z-10"
+                  />
+                )}
                 {t(c.label)}
               </button>
             ))}
           </div>
         </Reveal>
 
-        <motion.div layout className="mt-10 columns-2 md:columns-3 lg:columns-4 gap-4 [&>*]:mb-4">
+        <motion.div layout className="mt-6 sm:mt-10 columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4 [&>*]:mb-3 sm:[&>*]:mb-4">
           <AnimatePresence>
             {images.map((img, i) => (
               <motion.button

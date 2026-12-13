@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { I18nProvider } from '@/lib/i18n';
 import { Layout } from '@/components/layout/Layout';
 import { Loader } from '@/components/ui/Loader';
@@ -13,22 +14,24 @@ import NotFound from '@/pages/NotFound';
 
 export default function App() {
   return (
-    <I18nProvider>
-      <BrowserRouter>
-        <Loader />
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/facilities" element={<Facilities />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Layout>
-        <CookieNotice />
-      </BrowserRouter>
-    </I18nProvider>
+    <MotionConfig reducedMotion="user">
+      <I18nProvider>
+        <BrowserRouter>
+          <Loader />
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/facilities" element={<Facilities />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Layout>
+          <CookieNotice />
+        </BrowserRouter>
+      </I18nProvider>
+    </MotionConfig>
   );
 }

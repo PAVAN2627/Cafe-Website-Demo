@@ -52,29 +52,43 @@ export default function Menu() {
       />
 
       {/* Sticky category bar + search */}
-      <div className="sticky top-16 lg:top-20 z-30 bg-cream/95 backdrop-blur border-b border-beige/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row gap-3 sm:items-center">
-          <div className="flex-1 flex flex-wrap gap-2">
+      <div className="sticky top-16 lg:top-20 z-30 bg-cream/95 backdrop-blur-md border-b border-beige/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-col sm:flex-row gap-2.5 sm:gap-3 sm:items-center">
+          <div className="flex-1 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 sm:gap-2 pb-0.5 sm:pb-0">
             <button
               onClick={() => setActiveCat('all')}
-              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              className={`relative shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                 activeCat === 'all'
-                  ? 'bg-coffee-600 text-cream'
+                  ? 'text-cream'
                   : 'bg-beige/60 text-charcoal/75 hover:bg-beige'
               }`}
             >
+              {activeCat === 'all' && (
+                <motion.span
+                  layoutId="activeMenuTab"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-coffee-600 -z-10"
+                />
+              )}
               {t({ en: 'All', mr: 'सर्व', hi: 'सभी' })}
             </button>
             {menu.map((c) => (
               <button
                 key={c.id}
                 onClick={() => setActiveCat(c.id)}
-                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`relative shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                   activeCat === c.id
-                    ? 'bg-coffee-600 text-cream'
+                    ? 'text-cream'
                     : 'bg-beige/60 text-charcoal/75 hover:bg-beige'
                 }`}
               >
+                {activeCat === c.id && (
+                  <motion.span
+                    layoutId="activeMenuTab"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-coffee-600 -z-10"
+                  />
+                )}
                 {t(c.name)}
               </button>
             ))}
@@ -86,7 +100,7 @@ export default function Menu() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t({ en: 'Search the menu…', mr: 'मेनूमध्ये शोधा…', hi: 'मेन्यू में खोजें…' })}
-              className="w-full bg-white border border-beige rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-400/50 focus:border-terracotta-400"
+              className="w-full bg-white border border-beige rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-400/50 focus:border-terracotta-400"
             />
           </div>
         </div>

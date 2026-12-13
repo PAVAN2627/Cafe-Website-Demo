@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
 export function Reveal({
   children,
   delay = 0,
@@ -12,10 +14,10 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay, ease: 'easeOut' }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}

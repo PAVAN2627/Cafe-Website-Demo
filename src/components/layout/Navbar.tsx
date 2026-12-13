@@ -52,8 +52,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-cream/95 backdrop-blur shadow-soft'
-          : 'bg-transparent'
+          ? 'bg-cream/95 backdrop-blur-md shadow-soft'
+          : 'bg-gradient-to-b from-black/40 to-transparent'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main">
@@ -82,18 +82,31 @@ export function Navbar() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  `relative px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     isActive
                       ? scrolled
-                        ? 'bg-coffee-600 text-cream'
-                        : 'bg-cream/20 text-cream backdrop-blur'
+                        ? 'text-cream'
+                        : 'text-cream'
                       : scrolled
                         ? 'text-charcoal/80 hover:text-coffee-600 hover:bg-beige/60'
                         : 'text-cream/90 hover:text-cream hover:bg-cream/15'
                   }`
                 }
               >
-                {item[lang] ?? item.en}
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActivePill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className={`absolute inset-0 rounded-full -z-10 ${
+                          scrolled ? 'bg-coffee-600' : 'bg-cream/20 backdrop-blur'
+                        }`}
+                      />
+                    )}
+                    {item[lang] ?? item.en}
+                  </>
+                )}
               </NavLink>
             ))}
 
@@ -204,20 +217,26 @@ export function Navbar() {
             className="lg:hidden overflow-hidden bg-cream shadow-lift"
           >
             <div className="px-4 py-4 space-y-1">
-              {navItems.map((item) => (
-                <NavLink
+              {navItems.map((item, idx) => (
+                <motion.div
                   key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                      isActive
-                        ? 'bg-coffee-600 text-cream'
-                        : 'text-charcoal/85 hover:bg-beige/50'
-                    }`
-                  }
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2, delay: idx * 0.03 }}
                 >
-                  {item[lang] ?? item.en}
-                </NavLink>
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `block px-4 py-3 rounded-xl text-[15px] font-medium transition-colors ${
+                        isActive
+                          ? 'bg-coffee-600 text-cream'
+                          : 'text-charcoal/85 hover:bg-beige/50'
+                      }`
+                    }
+                  >
+                    {item[lang] ?? item.en}
+                  </NavLink>
+                </motion.div>
               ))}
               <div className="flex items-center gap-2 pt-2 border-t border-beige/70 mt-3">
                 <Globe className="w-4 h-4 text-coffee-600 shrink-0" />

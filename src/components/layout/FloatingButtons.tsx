@@ -22,28 +22,33 @@ export function FloatingButtons() {
 
   return (
     <>
-      <a
+      <motion.a
         href={whatsappUrl()}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="fixed bottom-5 left-5 z-40 group"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.8, type: 'spring', stiffness: 260, damping: 20 }}
+        whileTap={{ scale: 0.92 }}
+        className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 group"
       >
-        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25" />
-        <span className="relative grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lift transition-transform group-hover:scale-110">
-          <WhatsAppIcon className="w-7 h-7" />
+        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20" />
+        <span className="relative grid place-items-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white shadow-lift transition-transform group-hover:scale-110">
+          <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
         </span>
-      </a>
+      </motion.a>
 
       <AnimatePresence>
         {showTop && (
           <motion.button
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 12, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.9 }}
+            whileTap={{ scale: 0.92 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="fixed bottom-5 right-5 z-40 grid place-items-center w-12 h-12 rounded-full bg-coffee-600 text-cream shadow-lift hover:bg-coffee-700 transition-colors"
+            className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 grid place-items-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-coffee-600 text-cream shadow-lift hover:bg-coffee-700 transition-colors"
           >
             <ArrowUp className="w-5 h-5" />
           </motion.button>

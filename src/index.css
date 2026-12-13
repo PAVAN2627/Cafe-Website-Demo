@@ -60,11 +60,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  @apply bg-cream text-charcoal font-body antialiased;
-  transition: background-color 200ms ease, color 200ms ease;
+  @apply bg-cream text-charcoal font-body antialiased overflow-x-hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .dark .text-cream {
@@ -119,5 +121,12 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
