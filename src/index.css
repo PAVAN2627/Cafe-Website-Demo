@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --cream: 249 250 246;
+  --beige: 226 234 224;
+  --charcoal: 29 40 32;
+  --shadow-color: 24 55 35;
+  --coffee-50: 241 248 242;
+  --coffee-100: 222 239 225;
+  --coffee-200: 190 222 197;
+  --coffee-300: 145 198 157;
+  --coffee-400: 83 157 105;
+  --coffee-500: 39 119 72;
+  --coffee-600: 21 93 57;
+  --coffee-700: 16 72 44;
+  --coffee-800: 12 54 34;
+  --coffee-900: 8 37 23;
+  --terracotta-50: 255 247 231;
+  --terracotta-100: 255 236 197;
+  --terracotta-200: 255 216 145;
+  --terracotta-300: 249 190 92;
+  --terracotta-400: 235 156 48;
+  --terracotta-500: 180 83 9;
+  --terracotta-600: 146 64 14;
+  --terracotta-700: 120 53 15;
+  --terracotta-800: 95 44 16;
+  --terracotta-900: 61 27 9;
+}
+
+.dark {
+  color-scheme: dark;
+  --cream: 19 25 21;
+  --beige: 45 57 47;
+  --charcoal: 231 237 230;
+  --shadow-color: 0 0 0;
+  --coffee-50: 24 34 27;
+  --coffee-100: 31 47 36;
+  --coffee-200: 43 67 50;
+  --coffee-300: 61 94 69;
+  --coffee-400: 89 133 98;
+  --coffee-500: 129 180 140;
+  --coffee-600: 173 220 181;
+  --coffee-700: 137 193 149;
+  --coffee-800: 97 158 113;
+  --coffee-900: 62 116 78;
+  --terracotta-50: 57 43 27;
+  --terracotta-100: 82 59 32;
+  --terracotta-200: 255 216 145;
+  --terracotta-300: 249 190 92;
+  --terracotta-400: 239 173 76;
+  --terracotta-500: 232 155 52;
+  --terracotta-600: 207 126 36;
+  --terracotta-700: 177 99 24;
+  --terracotta-800: 143 75 17;
+  --terracotta-900: 111 55 12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-charcoal font-body antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.dark .text-cream {
+  color: rgb(249 250 246 / var(--tw-text-opacity, 1));
+}
+
+.dark .bg-coffee-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 93 57 / var(--tw-bg-opacity));
+}
+
+.dark .bg-coffee-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 31 21 / var(--tw-bg-opacity));
+}
+
+.dark .hover\:bg-coffee-700:hover {
+  background-color: rgb(29 111 66 / var(--tw-bg-opacity, 1));
+}
+
+.dark .bg-white {
+  background-color: rgb(27 35 29 / var(--tw-bg-opacity, 1));
+}
+
+.dark .bg-terracotta-50 {
+  background-color: rgb(57 43 27 / var(--tw-bg-opacity, 1));
+}
+
+.dark .text-terracotta-500 {
+  color: rgb(239 173 76 / var(--tw-text-opacity, 1));
+}
+
+::selection {
+  background: #247748;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--cream));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--coffee-300));
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--coffee-500));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

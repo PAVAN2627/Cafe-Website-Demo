@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155D39' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8h1a4 4 0 1 1 0 8h-1'/%3E%3Cpath d='M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const theme = localStorage.getItem('cafe-theme');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      } catch {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+    <title>Café Katta | Premium Café in Nashik, Maharashtra</title>
+    <meta
+      name="description"
+      content="Café Katta — a warm, premium café in Nashik, Maharashtra. Freshly brewed coffee, Maharashtrian specials, snacks and desserts at honest prices. Order on WhatsApp or visit us today."
+    />
+    <meta name="theme-color" content="#155D39" />
+    <meta property="og:title" content="Café Katta | Premium Café in Nashik" />
+    <meta
+      property="og:description"
+      content="A Little Coffee, A Lot of Happiness. Fresh coffee, chai, snacks and Maharashtrian specials in the heart of Nashik."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Café Katta",
+        "servesCuisine": ["Coffee", "Indian", "Maharashtrian", "Snacks"],
+        "priceRange": "₹₹",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop No. 4, Shivaji Chowk, Near Station Road",
+          "addressLocality": "Nashik",
+          "addressRegion": "Maharashtra",
+          "postalCode": "422001",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91 98765 43210"
+      }
+    </script>
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
